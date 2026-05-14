@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AutoReals Flow Tool</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">AutoReals</p>
+        <h1>Flow Image Runner</h1>
+        <p class="lead">Tool này dùng Google Flow thật qua desktop runner. Login Flow một lần trong cửa sổ Chrome riêng, session sẽ được lưu lại.</p>
+      </header>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>1. Prompt tạo ảnh</h2>
+          <span id="jobCount">0 ảnh</span>
+        </div>
+
+        <label>
+          Mỗi dòng là một ảnh
+          <textarea id="promptInput" rows="9" spellcheck="false" placeholder="Căn hộ studio sáng tự nhiên, rèm trắng, sàn gỗ sáng, ảnh nội thất cao cấp, no people, no text&#10;Phòng khách tối giản với sofa kem, cây xanh cạnh cửa sổ, golden hour, no people, no text"></textarea>
+        </label>
+
+        <div class="settings-row">
+          <label>
+            Tỉ lệ Flow
+            <select id="aspect">
+              <option value="9:16">9:16</option>
+              <option value="16:9">16:9</option>
+              <option value="1:1">1:1</option>
+            </select>
+          </label>
+          <label>
+            Số ảnh/job
+            <select id="count">
+              <option value="1">1x</option>
+              <option value="2">2x</option>
+              <option value="3">3x</option>
+              <option value="4">4x</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions main-actions">
+          <button id="openFlow" class="primary" type="button">Mở / đăng nhập Flow</button>
+          <button id="syncQueue" type="button">Đồng bộ prompt</button>
+          <button id="runNextFlow" type="button">Chạy ảnh kế tiếp trên Flow</button>
+          <button id="markDone" type="button">Đánh dấu ảnh đã xong</button>
+        </div>
+
+        <pre id="status">Bước 1: chạy npm run desktop trong terminal.
+Bước 2: login Flow trong cửa sổ Google Chrome được mở ra. Nếu bị chặn login, tắt runner rồi xoá .flow-chrome-profile và chạy lại.
+Bước 3: dán prompt, bấm Đồng bộ prompt, rồi Chạy ảnh kế tiếp trên Flow.</pre>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>2. Trạng thái queue</h2>
+          <span id="queueStats">0/0</span>
+        </div>
+        <div id="queueBoard" class="queue-board">
+          <span>Chưa đồng bộ prompt.</span>
+        </div>
+      </section>
+
+      <section class="panel install-panel">
+        <div class="panel-head">
+          <h2>3. Desktop runner</h2>
+          <span>Flow thật</span>
+        </div>
+        <p>Lệnh chạy:</p>
+        <code>npm run desktop</code>
+        <p>Runner mở Google Chrome thật bằng remote debugging và profile riêng tại <code>.flow-chrome-profile</code>, nên cookie/session Flow được lưu trong profile đó. Tool không đọc hoặc lưu cookie Google.</p>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
