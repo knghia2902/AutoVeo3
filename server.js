@@ -152,11 +152,21 @@ async function handleApi(req, res, url) {
 
   if (url.pathname === "/api/save-result" && req.method === "POST") {
     const body = await readJson(req);
-    const index = Number(body.index);
+    const index = Number.isFinite(Number(body.index)) ? Number(body.index) : Math.max(batchState.queue.length - 1, 0);
     const base64 = String(body.base64 || "");
-    if (!batchState.queue[index] || !base64) {
+    if (!base64) {
       sendJson(res, 400, { error: "Invalid result payload." });
       return;
+    }
+    if (!batchState.queue[index]) {
+      batchState.queue[index] = {
+        id: crypto.randomUUID(),
+        prompt: body.prompt || "Captured from Flow",
+        flowPrompt: body.prompt || "Captured from Flow",
+        status: "in-flow",
+        outputName: `flow-capture-${String(index + 1).padStart(3, "0")}`
+      };
+      batchState.activeIndex = index;
     }
     await mkdir(OUTPUT_DIR, { recursive: true });
     const filename = `flow-result-${Date.now()}-${String(index + 1).padStart(3, "0")}.png`;

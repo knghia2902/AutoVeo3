@@ -216,8 +216,7 @@ async function runNext(flowPage) {
 
 async function markDone(flowPage) {
   const state = await fetchJson("/api/queue");
-  const index = state.activeIndex || 0;
-  if (!state.queue?.[index]) return;
+  const index = state.queue?.length ? (state.activeIndex || 0) : 0;
   await setAgentStatus(`Đang lấy kết quả job ${index + 1} từ Flow...`);
   const resultSrc = await captureLatestResult(flowPage, index);
   await setAgentStatus(`Đã lưu kết quả job ${index + 1}: ${resultSrc}`);
